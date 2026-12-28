@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ClickReel · 交互演示制作台</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="reel.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand"><img src="mark.svg" alt="" />ClickReel</div>
+        <span class="line"></span><span class="quiet" id="privacy"></span><span class="push"></span
+        ><button data-act="import" data-icon="in">导入素材</button
+        ><button data-act="preview" data-icon="play">预览</button
+        ><button data-act="export" data-icon="out" class="primary">导出</button>
+      </div>
+    </header>
+    <main>
+      <div class="subbar">
+        <div class="name">
+          <input id="title" aria-label="演示名称" maxlength="64" /><span id="pencil"></span>
+        </div>
+        <span id="badge"></span><span class="push"></span
+        ><button class="plain" data-act="help" data-icon="help">使用指南</button>
+      </div>
+      <div class="columns">
+        <section class="editor box">
+          <div class="tools">
+            <div class="tabs">
+              <button data-act="pin" data-icon="cursor">点击位置</button
+              ><button data-act="mask" data-icon="mask">隐私遮挡</button>
+            </div>
+            <span class="push"></span
+            ><button
+              class="iconbtn"
+              data-act="undo"
+              aria-label="撤销"
+              title="撤销 Ctrl+Z"
+              data-icon="undo"
+            ></button
+            ><button
+              class="iconbtn"
+              data-act="redo"
+              aria-label="重做"
+              title="重做 Ctrl+Y"
+              data-icon="redo"
+            ></button>
+          </div>
+          <div class="canvas">
+            <div id="shot">
+              <img id="image" alt="当前步骤截图" draggable="false" />
+              <div id="overlays"></div>
+              <div id="dot"></div>
+              <div id="draft"></div>
+            </div>
+          </div>
+          <div id="help" class="quiet"></div>
+        </section>
+        <aside class="box">
+          <div class="row">
+            <h2>步骤设置</h2>
+            <span class="push"></span><b id="number"></b>
+          </div>
+          <label>步骤标题<input id="caption" maxlength="80" placeholder="如：选择要导出的格式" /></label>
+          <label
+            >操作说明<textarea
+              id="body"
+              maxlength="300"
+              rows="3"
+              placeholder="告诉观众下一步怎么做"
+            ></textarea>
+          </label>
+          <div id="retime" hidden>
+            <label>微调取帧<span id="stamp"></span><input type="range" id="seek" min="0" step="0.05" /></label
+            ><button data-act="insert" data-icon="plus">在后面插入此帧</button>
+          </div>
+          <div id="block">
+            <div class="row">
+              <b>遮挡范围</b><span class="push"></span><span id="rectCount" class="quiet"></span>
+            </div>
+            <div id="zones"></div>
+            <label class="check"><input type="checkbox" id="all" />新遮挡应用到所有步骤</label>
+          </div>
+          <div class="ribbon">
+            <button
+              data-act="left"
+              class="iconbtn"
+              title="前移步骤"
+              aria-label="前移步骤"
+              data-icon="left"
+            ></button
+            ><button
+              data-act="right"
+              class="iconbtn"
+              title="后移步骤"
+              aria-label="后移步骤"
+              data-icon="right"
+            ></button
+            ><span class="push"></span
+            ><button class="plain" data-icon="duplicate" data-act="duplicate">复制</button
+            ><button class="plain" data-icon="trash" data-act="delete">删除</button>
+          </div>
+        </aside>
+      </div>
+      <section class="film box">
+        <div class="row">
+          <h2>演示步骤</h2>
+          <span class="quiet" id="count"></span><span class="push"></span
+          ><button data-act="append" data-icon="plus" class="plain accent">添加截图</button>
+        </div>
+        <div id="film"></div>
+      </section>
+    </main>
+    <dialog id="modal"></dialog>
+    <dialog id="theater">
+      <iframe title="预览成品" sandbox="allow-scripts allow-popups"></iframe
+      ><button data-act="exit">关闭预览</button>
+    </dialog>
+    <input
+      type="file"
+      hidden
+      id="files"
+      multiple
+      accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,.srt,.json"
+    />
+    <div id="toast" role="status"></div>
+    <script src="fflate.js"></script>
+    <script src="demo.js"></script>
+    <script src="viewer.js"></script>
+    <script src="reel.js"></script>
+    <script src="import.js"></script>
+    <script src="actions.js"></script>
+  </body>
+</html>

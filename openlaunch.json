@@ -1,0 +1,91 @@
+{
+  "id": "clickreel",
+  "name": "ClickReel",
+  "version": "v1.0.0",
+  "mark": "../../ClickReel/mark.svg",
+  "source": "../../ClickReel/index.html",
+  "repo": "",
+  "url": "",
+  "selector": "main",
+  "ready": "#film canvas",
+  "width": 1280,
+  "height": 920,
+  "scale": 1.5,
+  "accent": "#c4b9ff",
+  "description": "把已有录屏或截图做成能点的产品演示。访客用浏览器打开一个 HTML 就能体验完整流程。",
+  "descriptionEn": "Turn a screencast or screenshots into an interactive product walkthrough. Share a single HTML file that works offline.",
+  "series": "TOOL",
+  "callout": "本地处理 · 离线浏览",
+  "calloutEn": "Local editor · Offline tour",
+  "cta": "用自己的录屏试试",
+  "ctaEn": "Try your own recording",
+  "tags": "#开源工具 #产品演示 #独立开发",
+  "episodes": [
+    {
+      "id": "intro",
+      "topic": "交互演示",
+      "topicEn": "Offline product tours",
+      "hook": "把录屏变成\n能点的演示",
+      "hookEn": "Make a video\nclickable",
+      "lesson": "录屏按画面变化拆成步骤，也能用 SRT 字幕确定取帧时间。导出时把手动遮挡写进图片，并生成带引导标记的 Markdown 教程。",
+      "lessonEn": "Use scene changes or SRT cue times to pick frames. Place the hotspots, redact sensitive regions, and export a self-contained HTML tour and an illustrated Markdown guide.",
+      "scenes": [
+        {
+          "caption": "导入录屏或截图，按步骤整理",
+          "captionEn": "Start with a recording or screenshots",
+          "expect": "步骤设置"
+        },
+        {
+          "caption": "选择画面，写下操作提示",
+          "captionEn": "Pick a frame and add a hint",
+          "actions": [
+            {
+              "click": "[data-index=\"1\"]"
+            },
+            {
+              "fill": "#body",
+              "text": "点击右下角的 Next palette，换一组配色。"
+            }
+          ],
+          "expect": "02 / 05"
+        },
+        {
+          "caption": "在图上点一下，标出下一步",
+          "captionEn": "Place a hotspot on the screenshot",
+          "actions": [
+            {
+              "click": "[data-index=\"2\"]"
+            }
+          ],
+          "selector": ".editor",
+          "expect": "点击位置"
+        },
+        {
+          "caption": "预览观众能点的演示",
+          "captionEn": "Preview the clickable walkthrough",
+          "actions": [
+            {
+              "click": "[data-act=\"preview\"]"
+            }
+          ],
+          "selector": "#theater",
+          "wait": 580
+        },
+        {
+          "caption": "导出 HTML，也能生成图文教程",
+          "captionEn": "Export HTML and a Markdown guide",
+          "actions": [
+            {
+              "click": "[data-act=\"exit\"]"
+            },
+            {
+              "click": "[data-act=\"export\"]"
+            }
+          ],
+          "selector": "#modal",
+          "expect": "导出演示"
+        }
+      ]
+    }
+  ]
+}
